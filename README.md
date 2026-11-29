@@ -52,10 +52,12 @@ git checkout $(grep '^commit:' ../legoESM-ocean-runners/legoESM_version.txt | cu
 uv sync
 source .venv/bin/activate
 
-# 4. Apply this repo's patches to the legoESM checkout (003-005 enable the
-#    tripolar-OMIP MPI lane, runoff-file overrides and a barotropic tuning
-#    knob; 006 stamps this repo's identity into the model's run manifest.
-#    Patches are dropped automatically at pin bumps once merged upstream.)
+# 4. Apply this repo's patches to the legoESM checkout (003 wraps the
+#    tripole-OMIP script for MPI; 004 adds a runoff-file override; 007 a
+#    DINO TKE stage flag; 008-010 carry the OMIP2 lane fixes — bottom-drag
+#    forwarding, freshwater forcing, auto-resume. Former patches 005/006
+#    merged upstream. Patches are dropped automatically at pin bumps once
+#    merged upstream.)
 cd ../legoESM-ocean-runners && bash scripts/apply_patches.sh
 
 # 5. Verify
