@@ -90,6 +90,9 @@ _UPSTREAM_TEMPLATE_MODES = {
     "ocean/acc_channel": "3d_ocean",
     "ocean/baroclinic_gyre": "3d_ocean",
     "ocean/bench": "3d_ocean",
+    # upstream #2113 harness dialect (same bench experiment, setup: keys
+    # route to run_bench.py — the harness lane, not the CI matrix case)
+    "ocean/bench_harness": "3d_ocean",
     "ocean/eady_instability": "3d_ocean",
     "ocean/eady_uniform": "3d_ocean",
     "ocean/geostrophic_adjustment": "3d_ocean",

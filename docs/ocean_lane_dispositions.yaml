@@ -392,6 +392,12 @@ lanes:
   template:2d/williamson5_sw:
     status: backlog
     note: "Tier 3 (issue #10): Williamson 5 — same delegation design"
+  template:1d/ocean_convective_deepening:
+    status: backlog
+    note: "Tier 2 (issue #10): new upstream ocean SCM case (#2103; ocean column, run_tested upstream via run_scm_test_matrix.py, energy gate) — runners 1d onboarding pending"
+  template:global_ocean/omip_latlon_kpp_cvmix:
+    status: backlog
+    note: "Tier 3 (issue #10): CVMix/MOM6 KPP opt-in variant of omip_latlon_kpp (structurally_validated upstream; Isma Di Carlo ENSO fork) — same mirror/decline decision as omip_latlon"
   template:global_ocean/omip_latlon:
     status: backlog
     note: "Tier 3 (issue #10): full-config latlon OMIP (upstream init_only); semantically overlaps runners omip_global/omip_jra55 — mirror/decline decision pending"
@@ -410,6 +416,9 @@ lanes:
   template:ocean/bench:
     status: delegation
     note: "runners-owned counterpart-gated template (terminal state; upstream dialect proposal #2113)"
+  template:ocean/bench_harness:
+    status: backlog
+    note: "graduation candidate: upstream #2113 harness dialect landed (setup keys preset/steps/warmup_steps/timing_jsonl -> run_bench.py, same harness as the runners bench delegation lane); supersede analysis vs runners global_ocean/bench pending — decide after the BENCH campaign (2026-11)"
   template:ocean/eady_instability:
     status: graduated
     note: "canonical ocean/eady_instability"
