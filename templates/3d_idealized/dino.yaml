@@ -15,13 +15,17 @@
 #requires_patches gates patch 007 (--tke-n2-evaluation-stage, runners-side
 # CLI flag on run_dino.py): the certified card nemo_dino_kamm_mlf pins
 # tke_n2_evaluation_stage='step_entry', which requires NEMO's raw mesh
-# fields and therefore only runs on the --nemo-faithful-grid R1 mesh. The
-# HI-RES certified-dev lane ("certified-minus-one-switch": --recipe
-# nemo_dino_kamm_mlf + run.extra_args ["--tke-n2-evaluation-stage",
-# "implicit_solve_state"] + grid.n_lon override) needs the flag to resolve
-# the fail-loud guard; R1/paper lanes never pass it (no-op for them).
-# Remove this requires_patches entry (and the patch) when the flag merges
-# upstream.
+# fields and therefore only runs on the --nemo-faithful-grid R1 mesh.
+# NEVER declare nemo_dino_kamm_mlf with grid.n_lon overrides: the card is
+# mesh-locked (2026-10-23 probe verdict; upstream legoESM#2746) — the flag
+# resolves only the TKE-stage raw-mesh consumer, and the carried slope-N2,
+# QCO velocity-cycle and BBL geometry consumers refuse off-mesh runs
+# regardless. The former "hi-res certified-dev lane" (card + n_lon
+# override) does not exist. R2+ resolutions declare ocean.recipe:
+# nemo_paper instead (campaign-proven 2026-11-30, ledger issue #8).
+# R1/paper lanes never pass the flag (no-op for them). Remove this
+# requires_patches entry (and the patch) when upstream resolves the
+# flag's disposition (legoESM#2746).
 #
 # Defaults are the DINOConfig paper-faithful values: KPP + Visbeck GM/Redi
 # (triads) + enhanced-diffusion convection, Wright EOS, zstar 36 levels,

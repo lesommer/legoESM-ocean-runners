@@ -1624,8 +1624,10 @@ class TestOceanCaseDispatch:
         # The delegation lanes read these; assert the contract.
         assert cfg["grid"]["n_lon"] == 50          # R1
         assert cfg["time"]["dt_seconds"] == 2700   # paper dt
-        # Patch 006 merged upstream (PR #1926); 007 gates the hi-res
-        # certified-dev lane (--tke-n2-evaluation-stage CLI flag).
+        # Patch 006 merged upstream (PR #1926); 007 gates the
+        # --tke-n2-evaluation-stage CLI flag (a TKE-stage knob on the
+        # faithful mesh; the former hi-res certified-dev lane was
+        # disproved — mesh-locked card, legoESM#2746).
         assert cfg.get("requires_patches", []) == [
             "007-dino-tke-n2-stage-flag.patch"]
 
